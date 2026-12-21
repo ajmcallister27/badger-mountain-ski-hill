@@ -12,12 +12,9 @@ current page on nwwintersportsman.com.
 | --- | --- |
 | `index.html` | The whole page (one page, no build step) |
 | `styles.css` | All styles |
-| `assets/` | Compressed photos and webcam snapshots copied from the current site |
 | `README.md` | This file |
 
-## How to preview
-
-Open `index.html` in a browser. No server or build tools are needed.
+Live preview: https://ajmcallister27.github.io/badger-mountain-ski-hill/
 
 ## How to update the snow report
 
@@ -30,12 +27,25 @@ Change the date line and the two numbers:
 <span class="big-num">1<span class="unit">in</span></span>   <!-- base snow -->
 ```
 
+## How the photos and cameras work
+
+The current photos and camera images are on a plain HTTP server. GitHub Pages only
+serves HTTPS, and browsers block HTTP images on an HTTPS page. So the mockup loads
+each image through **images.weserv.nl**, a free image proxy that converts the image
+to WebP and serves it over HTTPS:
+
+```
+https://images.weserv.nl/?url=www.nwwintersportsman.com/snowstake/000.jpg&w=640&output=webp&q=60
+```
+
+Because the images load live on each visit, the webcams and the weather station in
+the mockup show current pictures.
+
 ## Notes before going live
 
-- **Webcams:** the mockup uses snapshots taken Dec 20, 2026. The current camera images
-  are served over plain HTTP, which GitHub Pages (HTTPS) will not load. Camera images
-  need to be served over HTTPS and refreshed every 5 minutes.
-- **Weather station:** same as webcams. The snapshot is a static image.
+- **Cameras:** for the real site, host the camera images over HTTPS (for example in
+  this GitHub repo or on a server with a certificate). Do not depend on the free
+  proxy forever.
 - **Mockup bar:** remove the `.mockup-bar` block in `index.html` and the
   `.footer-fine` line when the site becomes official.
 - **Hours, prices and rules:** copy taken from the current page on Dec 21, 2026.
