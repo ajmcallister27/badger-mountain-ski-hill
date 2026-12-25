@@ -14,9 +14,33 @@ Hickman (hill manager).
 | `index.html` | The whole page (one page, no build step) |
 | `styles.css` | All styles |
 | `trail-map.jpg` | Trail map, 2200 px wide copy of the photo Steve sent |
+| `brand-mark.png` | The hill's crest logo (shield and banner), cut from the trail map. Used in the page header |
+| `brand-logo.png` | Full logo with the script "Waterville, Wa.", cut from the trail map. Used in the footer |
+| `favicon.png` | Browser tab icon: the crest on a gold badge |
+| `apple-touch-icon.png` | Home screen icon for phones (180 x 180) |
 | `README.md` | This file |
 
 Live preview: https://ajmcallister27.github.io/badger-mountain-ski-hill/
+
+## Logo and colors
+
+The logo comes from the crest in the upper left of the hill's trail map. It was cut
+from the full-size map file (crop at about x 3384–3968, y 310–841 of the 15800 x 7024
+image) and the white card behind it was made transparent.
+
+The colors of the page come from the same map and logo:
+
+| Color | Hex | Where it comes from |
+| --- | --- | --- |
+| Gold | `#c8b25c` | Map panel frames and headers |
+| Deep teal | `#2f5b58` / `#1e3f3d` | Shield behind the skier |
+| Dark red | `#8a2a20` | Border of the crest |
+| Cream | `#f7f4ea` | Ribbon under the crest |
+| Olive | `#b9bd8a` | Banner under the crest |
+
+Panel boxes (snow card, weather box, trail map frame) copy the map's look: gold
+header band, dark outline and a small flat shadow. Headings use the Fraunces font;
+body text uses DM Sans.
 
 ## Where the facts come from
 
