@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Badger Mountain Ski Hill · Waterville, WA</title>
   <meta name="description" content="Badger Mountain Ski Hill in Waterville, Washington. 100% volunteer run since 1939. Hours: 11 am to 4 pm, weekends and holidays. All-day lift tickets $25.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f2a'/%3E%3Cpath d='M4 24 13 11l4 6 3-4 8 11z' fill='%23f4f7f9'/%3E%3Cpath d='m13 11 2.4 3.6-2.4-1-2 4z' fill='%23e4572e'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#c8b25c">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Mockup notice: remove this bar when the new site goes live -->
   <div class="mockup-bar">
@@ -20,12 +24,7 @@
 
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Badger Mountain Ski Hill, home">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="10" fill="#0b1f2a"/>
-        <path d="M5 30 16.5 14l5 7.5 3.5-5L35 30z" fill="#f4f7f9"/>
-        <path d="m16.5 14 3 4.5-3-1.2-2.6 5z" fill="#e4572e"/>
-        <circle cx="29" cy="11" r="3" fill="#f2b134"/>
-      </svg>
+      <img class="brand-logo" src="brand-mark.png" width="280" height="222" alt="">
       <span class="brand-text">
         <strong>Badger Mountain Ski Hill</strong>
         <span>Waterville, WA · Est. 1939</span>
@@ -33,7 +32,8 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#snow">Snow &amp; cams</a>
@@ -42,11 +42,15 @@
       <a href="#lifts">Lifts</a>
       <a href="#prices">Prices</a>
       <a href="#visit">Visit</a>
-      <a class="btn btn-small" href="tel:+15098886900">(509) 888-6900</a>
+      <a class="btn btn-small" href="tel:+15098886900">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        (509) 888-6900
+      </a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
+
     <!-- HERO -->
     <section class="hero">
       <div class="hero-inner">
@@ -55,27 +59,29 @@
           <h1>Small hill.<br>Big&nbsp;winter.</h1>
           <p class="lead">Badger Mountain Ski Hill runs with 100% volunteer staff. Three lifts, five named hills, 356 feet of vertical, the lowest-priced all-day ticket in the Western U.S., and lunch waiting in the lodge.</p>
           <div class="hero-actions">
-            <a class="btn" href="#snow">Check snow &amp; cams</a>
+            <a class="btn btn-gold" href="#snow">Check snow &amp; cams</a>
             <a class="btn btn-ghost" href="#visit">Plan your visit</a>
           </div>
         </div>
 
         <!-- Snow status card. Update the numbers and date here each day. -->
-        <aside class="status-card" aria-label="Snow conditions">
-          <p class="status-label">Today on the hill</p>
-          <p class="status-time">Latest update: Sunday, Dec 20, 2026 · 4:32 pm</p>
-          <div class="status-numbers">
-            <div>
-              <span class="big-num">4<span class="unit">in</span></span>
-              <span class="status-cap">New snow today</span>
+        <aside class="status-card panel" aria-label="Snow conditions">
+          <p class="panel-head">Today on the hill</p>
+          <div class="status-body">
+            <p class="status-time">Latest update: Sunday, Dec 20, 2026 · 4:32 pm</p>
+            <div class="status-numbers">
+              <div>
+                <span class="big-num">4<span class="unit">in</span></span>
+                <span class="status-cap">New snow today</span>
+              </div>
+              <div>
+                <span class="big-num">1<span class="unit">in</span></span>
+                <span class="status-cap">Base snow</span>
+              </div>
             </div>
-            <div>
-              <span class="big-num">1<span class="unit">in</span></span>
-              <span class="status-cap">Base snow</span>
-            </div>
+            <p class="status-thanks">Thank you for all your donations!</p>
+            <a class="text-link" href="https://www.snowcountry.com/resort-page/wa/badgermountain" target="_blank" rel="noopener">Today's ski report <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="status-thanks">Thank you for all your donations!</p>
-          <a class="text-link-light" href="https://www.snowcountry.com/resort-page/wa/badgermountain" target="_blank" rel="noopener">Today's ski report <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </section>
@@ -119,42 +125,42 @@
 
       <div class="cam-grid">
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/snowstake/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Snow stake webcam at Badger Mountain" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/snowstake/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Snow stake webcam at Badger Mountain" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Snow Stake</span>
             <span class="cam-desc">How much snow fell at the base</span>
           </figcaption>
         </figure>
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgermttbar/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Mt T-Bar webcam looking up the A Hill" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgermttbar/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Mt T-Bar webcam looking up the A Hill" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Badger Mt T-Bar</span>
             <span class="cam-desc">Looking up the A Hill</span>
           </figcaption>
         </figure>
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/newcam.jpg/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge webcam showing the hill and lodge lights" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/newcam.jpg/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge webcam showing the hill and lodge lights" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Badger Lodge</span>
             <span class="cam-desc">Hill and lodge from the deck</span>
           </figcaption>
         </figure>
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgerlodge.jpg/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge 2 webcam showing the counter and tables" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgerlodge.jpg/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge 2 webcam showing the counter and tables" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Badger Lodge 2</span>
             <span class="cam-desc">Lunch counter and tables</span>
           </figcaption>
         </figure>
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgerlodge3/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge 3 webcam showing dining tables and windows" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badgerlodge3/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger Lodge 3 webcam showing dining tables and windows" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Badger Lodge 3</span>
             <span class="cam-desc">Tables by the windows</span>
           </figcaption>
         </figure>
         <figure class="cam-card">
-          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badger7/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger 7 webcam showing the large fireplace room in the lodge" loading="lazy">
+          <img src="https://images.weserv.nl/?url=www.nwwintersportsman.com/badger7/000.jpg&amp;w=640&amp;output=webp&amp;q=60" alt="Badger 7 webcam showing the large fireplace room in the lodge" loading="lazy" width="640" height="360">
           <figcaption>
             <span class="cam-name">Badger 7</span>
             <span class="cam-desc">The big fireplace room</span>
@@ -162,35 +168,37 @@
         </figure>
       </div>
 
-      <div class="weather-panel">
-        <a class="weather-img-link" href="http://www.nwwintersportsman.com/BadgerMt/bw.htm" target="_blank" rel="noopener">
-          <img class="weather-img" src="https://images.weserv.nl/?url=www.nwwintersportsman.com/lodgeweather.jpg&amp;w=420&amp;output=webp&amp;q=70" alt="Lodge weather station readings: indoor 71.2 F, outdoor 20.3 F, no wind reading, 0.00 inches of rain in the last hour and last 24 hours, pressure 28.33 inHg" loading="lazy">
-        </a>
-        <div class="weather-copy">
-          <p class="eyebrow">Lodge weather station</p>
-          <h3>Weather at the lodge</h3>
-          <p>The weather station writes its readings on the camera image every 5 minutes. This is what the image shows.</p>
-          <dl class="weather-readings">
-            <div>
-              <dt>Outdoor</dt>
-              <dd>20.3<span>°F</span></dd>
-            </div>
-            <div>
-              <dt>Indoor</dt>
-              <dd>71.2<span>°F</span></dd>
-            </div>
-            <div>
-              <dt>Wind</dt>
-              <dd class="dd-text">No reading</dd>
-            </div>
-            <div>
-              <dt>Rain, 24 h</dt>
-              <dd>0.00<span>in</span></dd>
-            </div>
-          </dl>
-          <p class="weather-extra">Rain, last hour: <strong>0.00 in</strong> · Pressure (relative): <strong>28.33 inHg</strong></p>
-          <p class="weather-note">Sample read from the camera image on Dec 24, 2026, in the evening. The image changes every 5 minutes, so open the live weather cam for the newest numbers.</p>
-          <a class="text-link" href="http://www.nwwintersportsman.com/BadgerMt/bw.htm" target="_blank" rel="noopener">Open the live weather cam <span aria-hidden="true">↗</span></a>
+      <div class="weather-panel panel">
+        <p class="panel-head">Lodge weather station</p>
+        <div class="weather-body">
+          <a class="weather-img-link" href="http://www.nwwintersportsman.com/BadgerMt/bw.htm" target="_blank" rel="noopener">
+            <img class="weather-img" src="https://images.weserv.nl/?url=www.nwwintersportsman.com/lodgeweather.jpg&amp;w=420&amp;output=webp&amp;q=70" alt="Lodge weather station readings: indoor 71.2 F, outdoor 20.3 F, no wind reading, 0.00 inches of rain in the last hour and last 24 hours, pressure 28.33 inHg" loading="lazy" width="176" height="176">
+          </a>
+          <div class="weather-copy">
+            <h3>Weather at the lodge</h3>
+            <p>The weather station writes its readings on the camera image every 5 minutes. This is what the image shows.</p>
+            <dl class="weather-readings">
+              <div>
+                <dt>Outdoor</dt>
+                <dd>20.3<span>°F</span></dd>
+              </div>
+              <div>
+                <dt>Indoor</dt>
+                <dd>71.2<span>°F</span></dd>
+              </div>
+              <div>
+                <dt>Wind</dt>
+                <dd class="dd-text">No reading</dd>
+              </div>
+              <div>
+                <dt>Rain, 24 h</dt>
+                <dd>0.00<span>in</span></dd>
+              </div>
+            </dl>
+            <p class="weather-extra">Rain, last hour: <strong>0.00 in</strong> · Pressure (relative): <strong>28.33 inHg</strong></p>
+            <p class="weather-note">Sample read from the camera image on Dec 24, 2026, in the evening. The image changes every 5 minutes, so open the live weather cam for the newest numbers.</p>
+            <a class="text-link" href="http://www.nwwintersportsman.com/BadgerMt/bw.htm" target="_blank" rel="noopener">Open the live weather cam <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -439,8 +447,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <strong>Badger Mountain Ski Hill</strong>
-        <span>Waterville, Washington · Established 1939</span>
+        <img class="footer-logo" src="brand-logo.png" width="320" height="291" alt="Badger Mountain Ski Hill logo: a skier on a red and teal crest, with the words Badger Mountain and Waterville, Wa." loading="lazy">
         <span>Operated and maintained by the Waterville Lions Club.</span>
       </div>
       <nav class="footer-nav" aria-label="Footer">
@@ -450,26 +457,59 @@
         <a href="https://www.snowcountry.com/resort-page/wa/badgermountain" target="_blank" rel="noopener">Ski report</a>
       </nav>
     </div>
-    <p class="footer-fine">Design mockup made by a volunteer. This page is not yet the official website. Text and photos come from nwwintersportsman.com/BadgerMt and the hill's trail map.</p>
+    <p class="footer-fine">
+      <span>Design mockup made by a volunteer. This page is not yet the official website. Text, photos and logo come from the hill's trail map and nwwintersportsman.com/BadgerMt.</span>
+      <a href="#top">Back to top ↑</a>
+    </p>
   </footer>
 
   <script>
     // Mobile menu
     var toggle = document.querySelector('.nav-toggle');
     var header = document.querySelector('.site-header');
+    var closeMenu = function () {
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
     toggle.addEventListener('click', function () {
       var open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     document.querySelectorAll('.site-nav a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        header.classList.remove('nav-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    // Highlight the nav link for the section in view
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+    var sections = navLinks
+      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+      .filter(Boolean);
+    var clearActive = function () {
+      navLinks.forEach(function (a) { a.classList.remove('is-active'); });
+    };
+    if ('IntersectionObserver' in window && sections.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          clearActive();
+          navLinks.forEach(function (a) {
+            if (a.getAttribute('href') === '#' + entry.target.id) a.classList.add('is-active');
+          });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+
     // Header shadow on scroll
     var onScroll = function () {
       header.classList.toggle('is-scrolled', window.scrollY > 8);
+      if (window.scrollY < 220) clearActive();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
