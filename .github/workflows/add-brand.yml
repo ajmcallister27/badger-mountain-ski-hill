@@ -1,0 +1,51 @@
+name: Add brand assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Download and check files
+        run: |
+          set -euo pipefail
+          get() {
+            page="$1"; out="$2"
+            rm -f "$out"
+            for i in 1 2 3; do
+              tok=$(curl -fsSL -A "Mozilla/5.0" "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -1 || true)
+              if [ -n "$tok" ]; then
+                if curl -fsSL -A "Mozilla/5.0" "$tok" -o "$out"; then break; fi
+              fi
+              sleep 3
+            done
+            test -s "$out"
+          }
+          get "https://tmpfiles.org/wuAGPRQLr3xR/styles.css" styles.css
+          get "https://tmpfiles.org/wsAiPcQnrx8W/favicon.png" favicon.png
+          get "https://tmpfiles.org/wgADPHQUrAE9/apple-touch-icon.png" apple-touch-icon.png
+          get "https://tmpfiles.org/wvAOPcQs2xwb/brand-mark.png" brand-mark.png
+          get "https://tmpfiles.org/wSA4PjQu2SAy/brand-logo.png" brand-logo.png
+          get "https://tmpfiles.org/wXAfPXQEmEX5/site-index.gz" site-index.gz
+          gunzip -c site-index.gz > index.html
+          rm site-index.gz
+          printf '%s\n' \
+            "7c609cf95149addcac5315f32ce566204336e5c9d0406272fb784a8332c3b3ef  index.html" \
+            "dfe91625055d6eba531b4c80a1f864bd1abb58b927f37a48ff4b8db79131f4e0  styles.css" \
+            "82377fc11380652cb1e50fbf59db1ed05dbf4daa9acc09528d7e95cac195ca8b  favicon.png" \
+            "e4554dc54678b841ec7aeb92edce7e392de96d89d7e909d62c3978bd1f6c9bae  apple-touch-icon.png" \
+            "a474754063cd4942b8baa3bb5a17f16dfd7e67c291c3f81f566cf7082ec11d0d  brand-mark.png" \
+            "636dc8dd90d337fe9bc7394d9d17127e76692538905341e3792fb379a7935bb5  brand-logo.png" \
+            | sha256sum -c -
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css favicon.png apple-touch-icon.png brand-mark.png brand-logo.png
+          git commit -m "Use the map logo, favicon and trail-map colors; restyle site" || echo "nothing to commit"
+          git pull --rebase origin master
+          git push origin HEAD:master
