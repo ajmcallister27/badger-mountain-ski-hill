@@ -3,8 +3,9 @@
 A proposed new look for the Badger Mountain Ski Hill page
 (current page: http://www.nwwintersportsman.com/BadgerMt/index2.htm).
 
-This is a **design mockup**, not the official site. All text and photos come from the
-current page on nwwintersportsman.com.
+This is a **design mockup**, not the official site. Text and photos come from the
+current page on nwwintersportsman.com, the hill's trail map, and emails from Steve
+Hickman (hill manager).
 
 ## What is here
 
@@ -12,9 +13,46 @@ current page on nwwintersportsman.com.
 | --- | --- |
 | `index.html` | The whole page (one page, no build step) |
 | `styles.css` | All styles |
+| `trail-map.jpg` | Trail map, 2200 px wide copy of the photo Steve sent |
 | `README.md` | This file |
 
 Live preview: https://ajmcallister27.github.io/badger-mountain-ski-hill/
+
+## Where the facts come from
+
+- **Old site** (nwwintersportsman.com/BadgerMt): hours, season, prices, lifts, rules,
+  contact links, donation address.
+- **Trail map** ("ski map map FINAL(2).jpg", sent by Steve Hickman on Dec 24, 2026):
+  summit 3,493 ft, lodge 3,137 ft, A Hill T-Bar base 3,148 ft, B Hill top 3,324 ft,
+  hills A, B, C, D and Bunny with beginner / intermediate / expert ratings, sledding
+  hill, Back Trail (1/2 mile), Vista Hut upper parking, snowmobile parking, X-country
+  skiing and snowshoeing, 1/4 mile from lower parking to the lodge, Badger Mtn Rd
+  (12% grade), 4 miles to Waterville, 18 miles to East Wenatchee, the ski hill timeline
+  (1939–2002), and the map credits: drone photo by Chad Clements, map compiled by
+  Darrin Nelson, March 2023.
+- **Vertical drop** (356 ft) is summit 3,493 ft minus lodge 3,137 ft.
+- **Weather panel:** the numbers are read from the lodge weather cam image
+  (http://www.nwwintersportsman.com/lodgeweather.jpg) at the time of the mockup
+  (Dec 24, 2026, evening). The image changes every 5 minutes, so the typed numbers in
+  the page are only a sample; update them or find a way to read the image live.
+
+## Things to check with Steve
+
+- **Established year:** the old page says 1938, but the trail map says "Established
+  1939" and its timeline starts in 1939. The mockup now uses **1939**. Please confirm.
+- **A Hill rating:** the map shows a blue square (intermediate) on the lower A Hill
+  and a black diamond (expert) near the top. The page says "Intermediate, expert at
+  the top".
+- **Email / phone on the site:** the page still shows the old hill email
+  (skibadgermtn@gmail.com) and phone (509) 888-6900. Steve wrote from
+  nwwsportsman@gmail.com, gave 509-668-8206 as his phone, and said the hill owns
+  skibadgermt.com, hosts the site on his LocalTel server, and edits with Dreamweaver 4.
+- **Weather readings:** the weather panel shows typed numbers from the cam image. Ask
+  Steve if the station data is available some other way (a text feed) so the page can
+  load live numbers instead.
+- **Map file:** the full-size original (15800 x 7024, 11 MB) is also saved in the
+  volunteer's Google Drive as "Badger Mountain Ski Hill trail map (original).jpg".
+  For the real site, host the map on the hill's own server or in this repo.
 
 ## How to update the snow report
 
