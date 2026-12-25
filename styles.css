@@ -696,9 +696,9 @@ a:focus-visible, button:focus-visible {
   max-width: var(--wrap); margin: 0 auto;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.8rem;
 }
-.footer-brand { display: flex; flex-direction: column; gap: .35rem; max-width: 22rem; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; max-width: 22rem; }
 .footer-logo {
-  width: auto; height: 112px;
+  width: auto; height: 112px; align-self: flex-start; object-fit: contain;
   background: var(--cream); border: 2px solid var(--ink); border-radius: 12px;
   padding: 10px 14px;
   margin-bottom: .85rem;
